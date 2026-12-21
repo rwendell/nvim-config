@@ -45,9 +45,20 @@ return {
 	},
 	{
 		'echasnovski/mini.files',
+		opts = {},
 		keys = {
-			{ "<leader>ft", function() require("mini.files").open(vim.api.nvim_buf_get_name(0), true) end, desc = "view File Tree" }
-		}
+			{
+				"<leader>ft",
+				function()
+					local path = vim.api.nvim_buf_get_name(0)
+					if path == "" then
+						path = vim.fn.getcwd()
+					end
+					require("mini.files").open(path, true)
+				end,
+				desc = "View File Tree",
+			},
+		},
 	},
 	{
 		"folke/flash.nvim",

@@ -20,6 +20,16 @@ vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right win
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+-- Set the current buffer's filetype (and therefore syntax/ftplugin) on demand.
+vim.keymap.set("n", "<leader>fT", function()
+	vim.ui.input({ prompt = "Filetype: ", completion = "filetype" }, function(input)
+		input = vim.trim(input or "")
+		if input ~= "" then
+			vim.bo.filetype = input
+		end
+	end)
+end, { desc = "Set buffer filetype" })
+
 -- Project-wide fixes, one keypress (`<leader>caa`). Linter/formatter agnostic:
 -- each entry names marker files to find a project root, then commands to run
 -- there. A project can match several entries (e.g. eslint + prettier); all
